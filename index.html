@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, kaka! ✨ — 5 Desember</title>
+  <meta
+    name="description"
+    content="Hadiah digital spesial di hari ulang tahun Zhafirah Chairunnisa — 5 Desember, dari Nawaf."
+  />
+  <meta name="theme-color" content="#0d0a1a" />
+
+  <!-- Favicon SVG Inline (Crescent & Sparkle) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23120d26'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29z' fill='%23f2c6b6'/%3E%3Cpath d='M45 16l1.8 4.2L51 22l-4.2 1.8L45 28l-1.8-4.2L39 22l4.2-1.8z' fill='%23faf5ef'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif), Plus Jakarta Sans (clean body), Caveat (warm handwritten signature) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <!-- =========================================================
+       AMBIENT NIGHT SKY BACKGROUND (Stars, Aurora, Balloons)
+       ========================================================= -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <canvas id="starfield-canvas"></canvas>
+    <div id="floating-balloons" class="floating-balloons"></div>
+  </div>
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       STAGE 1: DREAMY PRELOADER
+       ========================================================= -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader-balloons" aria-hidden="true">
+      <svg class="pre-balloon b1" viewBox="0 0 60 90" fill="none">
+        <ellipse cx="30" cy="32" rx="22" ry="27" fill="url(#pb1)" />
+        <ellipse cx="22" cy="22" rx="5" ry="9" fill="rgba(255,255,255,0.28)" transform="rotate(-18 22 22)" />
+        <path d="M30 59 L26 64 L34 64 Z" fill="#d9a6c8" />
+        <path d="M30 64 Q26 75 31 88" stroke="rgba(250,245,239,0.45)" stroke-width="1.2" fill="none" />
+        <defs>
+          <radialGradient id="pb1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#f7d6e6" />
+            <stop offset="100%" stop-color="#b983b5" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <svg class="pre-balloon b2" viewBox="0 0 60 90" fill="none">
+        <ellipse cx="30" cy="32" rx="22" ry="27" fill="url(#pb2)" />
+        <ellipse cx="22" cy="22" rx="5" ry="9" fill="rgba(255,255,255,0.3)" transform="rotate(-18 22 22)" />
+        <path d="M30 59 L26 64 L34 64 Z" fill="#e8a898" />
+        <path d="M30 64 Q35 76 29 88" stroke="rgba(250,245,239,0.45)" stroke-width="1.2" fill="none" />
+        <defs>
+          <radialGradient id="pb2" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fce0d4" />
+            <stop offset="100%" stop-color="#d88f80" />
+          </radialGradient>
+        </defs>
+      </svg>
+      <svg class="pre-balloon b3" viewBox="0 0 60 90" fill="none">
+        <ellipse cx="30" cy="32" rx="22" ry="27" fill="url(#pb3)" />
+        <ellipse cx="22" cy="22" rx="5" ry="9" fill="rgba(255,255,255,0.28)" transform="rotate(-18 22 22)" />
+        <path d="M30 59 L26 64 L34 64 Z" fill="#b4a7e5" />
+        <path d="M30 64 Q25 76 32 88" stroke="rgba(250,245,239,0.45)" stroke-width="1.2" fill="none" />
+        <defs>
+          <radialGradient id="pb3" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#e3dcff" />
+            <stop offset="100%" stop-color="#8b7cc8" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="preloader-inner">
+      <div class="preloader-moon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+          <path
+            d="M36 10a21 21 0 1 0 17 33.5A16.5 16.5 0 1 1 36 10Z"
+            fill="url(#moonGrad)"
+          />
+          <path
+            d="M47 14l1.6 3.8L52.4 19.4l-3.8 1.6L47 24.8l-1.6-3.8-3.8-1.6 3.8-1.6Z"
+            fill="#faf5ef"
+          />
+          <circle cx="53" cy="31" r="1.5" fill="#f2c6b6" />
+          <defs>
+            <linearGradient id="moonGrad" x1="14" y1="10" x2="50" y2="54">
+              <stop offset="0%" stop-color="#faf5ef" />
+              <stop offset="55%" stop-color="#f2c6b6" />
+              <stop offset="100%" stop-color="#d48b7c" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="preloader-date" id="preloader-date">5 Desember • Hari Spesial</p>
+      <div class="preloader-bar">
+        <span class="preloader-bar-fill"></span>
+      </div>
+      <p class="preloader-caption">Menyiapkan bintang-bintang untukmu…</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STAGE 2: OPENING SCREEN (3D GIFT BOX)
+       ========================================================= -->
+  <section id="opening-screen" class="opening-screen" aria-label="Layar Pembuka Kejutan">
+    <div class="opening-content">
+      <div class="date-pill" id="opening-eyebrow">5 Desember • Hari Spesial</div>
+
+      <div class="gift-stage">
+        <div class="gift-aura" aria-hidden="true"></div>
+        <div class="gift-sparkles" aria-hidden="true">
+          <span class="g-spark s1">✦</span>
+          <span class="g-spark s2">✧</span>
+          <span class="g-spark s3">✦</span>
+          <span class="g-spark s4">✧</span>
+        </div>
+
+        <button
+          type="button"
+          id="gift-box-trigger"
+          class="gift-box-3d"
+          aria-label="Klik kotak kado untuk membuka kejutan ulang tahun"
+        >
+          <div class="gift-lid">
+            <div class="lid-face lid-top">
+              <span class="ribbon-h"></span>
+              <span class="ribbon-v"></span>
+              <div class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+            <div class="lid-face lid-front"><span class="ribbon-v"></span></div>
+            <div class="lid-face lid-back"><span class="ribbon-v"></span></div>
+            <div class="lid-face lid-left"><span class="ribbon-v"></span></div>
+            <div class="lid-face lid-right"><span class="ribbon-v"></span></div>
+          </div>
+
+          <div class="gift-light-burst" aria-hidden="true"></div>
+
+          <div class="gift-base">
+            <div class="box-face box-front"><span class="ribbon-v"></span></div>
+            <div class="box-face box-back"><span class="ribbon-v"></span></div>
+            <div class="box-face box-left"><span class="ribbon-v"></span></div>
+            <div class="box-face box-right"><span class="ribbon-v"></span></div>
+            <div class="box-face box-bottom"></div>
+          </div>
+        </button>
+
+        <div class="gift-shadow" aria-hidden="true"></div>
+      </div>
+
+      <h1 class="opening-title" id="opening-title">Ada sesuatu kecil untukmu hari ini</h1>
+      <p class="opening-subtitle" id="opening-subtitle">
+        Sentuh kotaknya dan nyalakan suaramu ya ✨
+      </p>
+
+      <button type="button" id="open-surprise-btn" class="btn-primary btn-glow">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span id="open-surprise-label">Buka Kejutan 🎁</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE (Revealed after Gift Opens)
+       ========================================================= -->
+  <main id="main-experience" class="main-experience" hidden>
+    <!-- STAGE 3: HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-inner">
+        <div class="date-pill hero-pill" id="hero-date-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>5 Desember • Hari Spesial</span>
+        </div>
+
+        <div class="hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 220 34" width="200" height="30" fill="none">
+            <path d="M10 17 H82" stroke="url(#lineRG)" stroke-width="1" stroke-linecap="round" />
+            <path d="M138 17 H210" stroke="url(#lineRG2)" stroke-width="1" stroke-linecap="round" />
+            <path d="M110 4 L113.5 13.5 L123 17 L113.5 20.5 L110 30 L106.5 20.5 L97 17 L106.5 13.5 Z" fill="#f2c6b6" />
+            <circle cx="90" cy="17" r="2" fill="#d9c6ff" />
+            <circle cx="130" cy="17" r="2" fill="#d9c6ff" />
+            <defs>
+              <linearGradient id="lineRG" x1="10" y1="17" x2="82" y2="17">
+                <stop offset="0%" stop-color="rgba(242,198,182,0)" />
+                <stop offset="100%" stop-color="rgba(242,198,182,0.75)" />
+              </linearGradient>
+              <linearGradient id="lineRG2" x1="138" y1="17" x2="210" y2="17">
+                <stop offset="0%" stop-color="rgba(242,198,182,0.75)" />
+                <stop offset="100%" stop-color="rgba(242,198,182,0)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 class="hero-title" aria-label="Selamat Ulang Tahun, kaka!">
+          <span id="typed-hero-title" class="rose-gold-text"></span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+
+        <div class="hero-recipient-tag" aria-hidden="true">
+          <span>Untuk</span>
+          <strong id="hero-recipient-name">Zhafirah Chairunnisa</strong>
+        </div>
+
+        <a href="#cake-section" class="scroll-cue" aria-label="Gulir ke kue ulang tahun">
+          <span>Tiup lilinmu di bawah</span>
+          <span class="scroll-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- STAGE 4: INTERACTIVE BIRTHDAY CAKE -->
+    <section id="cake-section" class="section cake-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">Make a Wish</span>
+          <h2 class="section-title" id="cake-heading">Buat Permohonan &amp; Tiup Lilinnya</h2>
+          <p class="section-desc" id="cake-subheading"></p>
+        </div>
+
+        <div class="cake-card glass-panel reveal-up">
+          <!-- Status & Counter -->
+          <div class="cake-status-bar">
+            <span id="candles-remaining-badge" class="status-chip">
+              <span class="flame-dot" aria-hidden="true"></span>
+              <span id="candles-remaining-text">5 lilin menyala</span>
+            </span>
+
+            <div class="mic-controls">
+              <button type="button" id="mic-blow-btn" class="btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+                <span id="mic-btn-label">Tiup lewat Mikrofon</span>
+              </button>
+              <div id="mic-meter-wrap" class="mic-meter-wrap" hidden aria-hidden="true">
+                <div class="mic-meter-track">
+                  <div id="mic-meter-fill" class="mic-meter-fill"></div>
+                </div>
+                <span class="mic-hint">Tiup sekarang! 💨</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="mic-feedback" class="mic-feedback" role="status" aria-live="polite"></p>
+
+          <!-- Interactive Cake Stage -->
+          <div class="cake-stage">
+            <div class="cake-glow" id="cake-glow" aria-hidden="true"></div>
+
+            <div class="cake-assembly" id="cake-assembly">
+              <!-- Candles injected dynamically from CONFIG.candleCount -->
+              <div id="candles-row" class="candles-row" role="group" aria-label="Lilin ulang tahun"></div>
+
+              <!-- Handcrafted Dreamy Layered SVG Cake -->
+              <svg
+                class="birthday-cake-svg"
+                viewBox="0 0 360 230"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="cakeTierTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3c2a68" />
+                    <stop offset="55%" stop-color="#2c1e52" />
+                    <stop offset="100%" stop-color="#211640" />
+                  </linearGradient>
+                  <linearGradient id="cakeTierBottom" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4e377f" />
+                    <stop offset="55%" stop-color="#372560" />
+                    <stop offset="100%" stop-color="#281a4b" />
+                  </linearGradient>
+                  <linearGradient id="frostingCream" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fffaf5" />
+                    <stop offset="65%" stop-color="#f7e7dc" />
+                    <stop offset="100%" stop-color="#efcabb" />
+                  </linearGradient>
+                  <linearGradient id="roseGoldBand" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#d48b7c" />
+                    <stop offset="50%" stop-color="#f7d7c8" />
+                    <stop offset="100%" stop-color="#c97d6e" />
+                  </linearGradient>
+                  <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#b98a82" />
+                    <stop offset="35%" stop-color="#f6dfd3" />
+                    <stop offset="65%" stop-color="#e8b8a8" />
+                    <stop offset="100%" stop-color="#9e7372" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Shadow under Plate -->
+                <ellipse cx="180" cy="212" rx="150" ry="13" fill="rgba(5, 3, 14, 0.55)" />
+
+                <!-- Cake Stand / Plate -->
+                <ellipse cx="180" cy="198" rx="146" ry="16" fill="url(#plateGrad)" />
+                <ellipse cx="180" cy="195" rx="134" ry="11" fill="#231942" opacity="0.55" />
+
+                <!-- Bottom Tier -->
+                <rect x="64" y="114" width="232" height="80" rx="16" fill="url(#cakeTierBottom)" />
+                <!-- Subtle Cream Band -->
+                <rect x="64" y="152" width="232" height="8" fill="url(#roseGoldBand)" opacity="0.88" />
+                <!-- Pearls along bottom edge -->
+                <g fill="#f6dfd3" opacity="0.9">
+                  <circle cx="78" cy="190" r="4" />
+                  <circle cx="95" cy="192" r="4" />
+                  <circle cx="112" cy="193" r="4" />
+                  <circle cx="129" cy="194" r="4" />
+                  <circle cx="146" cy="194.5" r="4" />
+                  <circle cx="163" cy="195" r="4" />
+                  <circle cx="180" cy="195" r="4" />
+                  <circle cx="197" cy="195" r="4" />
+                  <circle cx="214" cy="194.5" r="4" />
+                  <circle cx="231" cy="194" r="4" />
+                  <circle cx="248" cy="193" r="4" />
+                  <circle cx="265" cy="192" r="4" />
+                  <circle cx="282" cy="190" r="4" />
+                </g>
+                <!-- Frosting Drips on Bottom Tier -->
+                <path
+                  d="M64 118 C64 109 76 108 92 108 L268 108 C284 108 296 109 296 118 L296 130 C289 130 286 144 278 144 C270 144 268 128 259 128 C250 128 247 148 238 148 C229 148 227 128 218 128 C209 128 205 142 197 142 C188 142 186 128 177 128 C168 128 164 146 155 146 C146 146 144 128 135 128 C126 128 122 143 114 143 C106 143 103 128 94 128 C85 128 83 141 75 141 C69 141 66 133 64 130 Z"
+                  fill="url(#frostingCream)"
+                />
+                <!-- Tiny Stars on Bottom Tier -->
+                <g fill="#f7d7c8" opacity="0.8">
+                  <path d="M105 170 l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z" />
+                  <path d="M180 168 l1.7 3.6 3.6 1.7-3.6 1.7-1.7 3.6-1.7-3.6-3.6-1.7 3.6-1.7Z" />
+                  <path d="M255 170 l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z" />
+                </g>
+
+                <!-- Top Tier -->
+                <rect x="96" y="42" width="168" height="72" rx="14" fill="url(#cakeTierTop)" />
+                <!-- Top Tier Rose Gold Trim -->
+                <rect x="96" y="82" width="168" height="5" fill="url(#roseGoldBand)" opacity="0.85" />
+                <!-- Top Tier Frosting Cap + Drips -->
+                <path
+                  d="M96 48 C96 37 110 35 130 35 L230 35 C250 35 264 37 264 48 L264 58 C258 58 255 72 248 72 C241 72 238 57 230 57 C222 57 219 75 210 75 C201 75 198 58 190 58 C182 58 179 71 171 71 C163 71 160 58 151 58 C142 58 139 74 131 74 C123 74 120 58 112 58 C105 58 101 67 96 63 Z"
+                  fill="url(#frostingCream)"
+                />
+                <!-- Top Frosting Oval Highlight -->
+                <ellipse cx="180" cy="40" rx="80" ry="9" fill="#fffaf5" />
+                <ellipse cx="180" cy="40" rx="72" ry="6" fill="#f6e3d7" opacity="0.65" />
+
+                <!-- Mini Sprinkles & Crescent Ornament on Top Tier -->
+                <circle cx="128" cy="96" r="2.2" fill="#e8a898" />
+                <circle cx="232" cy="96" r="2.2" fill="#d9c6ff" />
+                <path d="M182 91a6 6 0 1 0 5 9.5 4.8 4.8 0 1 1-5-9.5Z" fill="#f7d7c8" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Celebration Wish Reveal (shown when all candles are blown out) -->
+          <div id="wish-celebration" class="wish-celebration" hidden>
+            <div class="wish-sparkle-icon" aria-hidden="true">✨</div>
+            <h3 id="wish-celebration-title" class="wish-celebration-title rose-gold-text">
+              Semoga semua harapanmu terkabul ✨
+            </h3>
+            <p id="wish-celebration-subtext" class="wish-celebration-subtext"></p>
+            <button type="button" id="relight-candles-btn" class="btn-ghost btn-sm">
+              Nyalakan Lilin Lagi 🕯️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: LETTER FROM NAWAF -->
+    <section id="letter-section" class="section letter-section">
+      <div class="container container-narrow">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow" id="letter-eyebrow">Sepucuk Surat</span>
+          <h2 class="section-title" id="letter-heading">Dari Nawaf, untuk kaka</h2>
+        </div>
+
+        <div class="envelope-wrapper reveal-up" id="envelope-wrapper">
+          <!-- Interactive Envelope Header / Flap -->
+          <button
+            type="button"
+            id="envelope-toggle"
+            class="envelope-flap-card"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+          >
+            <div class="envelope-flap-visual" aria-hidden="true">
+              <div class="envelope-triangle"></div>
+              <div class="wax-seal">
+                <span>N</span>
+              </div>
+            </div>
+            <div class="envelope-flap-meta">
+              <span class="envelope-to">Untuk: Zhafirah Chairunnisa</span>
+              <span class="envelope-action-hint" id="envelope-hint">Ketuk untuk membuka amplop</span>
+            </div>
+          </button>
+
+          <!-- Cream Stationery Paper -->
+          <article id="letter-paper" class="letter-paper" aria-label="Surat ulang tahun dari Nawaf">
+            <div class="letter-corner lc-tl" aria-hidden="true"></div>
+            <div class="letter-corner lc-tr" aria-hidden="true"></div>
+            <div class="letter-corner lc-bl" aria-hidden="true"></div>
+            <div class="letter-corner lc-br" aria-hidden="true"></div>
+
+            <div class="letter-header-row">
+              <span class="letter-date-stamp">5 Desember</span>
+              <span class="letter-star-mark" aria-hidden="true">✦</span>
+            </div>
+
+            <p class="letter-greeting letter-para" id="letter-greeting"></p>
+            <div id="letter-body" class="letter-body"></div>
+
+            <div class="letter-signoff-block letter-para">
+              <p class="letter-signoff" id="letter-signoff"></p>
+              <p class="letter-signature" id="letter-signature"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 6: 6 FLIP CARDS "DOA UNTUKMU" -->
+    <section id="wishes-section" class="section wishes-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow" id="wishes-eyebrow">Doa Untukmu</span>
+          <h2 class="section-title" id="wishes-heading">Enam Harapan Kecil di Hari Lahirmu</h2>
+          <p class="section-desc" id="wishes-subheading">
+            Ketuk setiap kartu untuk membuka doa di baliknya.
+          </p>
+        </div>
+
+        <div id="wishes-grid" class="wishes-grid" role="list">
+          <!-- 6 Flip Cards injected dynamically from CONFIG.wishes -->
+        </div>
+
+        <p id="wishes-progress" class="wishes-progress" aria-live="polite">
+          0 dari 6 doa dibuka
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 7: EMOTIONAL CLOSING + EASTER EGG -->
+    <section id="closing-section" class="section closing-section">
+      <div class="container container-narrow">
+        <div class="closing-card glass-panel reveal-up">
+          <div class="closing-constellation" aria-hidden="true">
+            <svg viewBox="0 0 180 56" width="160" height="50" fill="none">
+              <path
+                d="M22 36 L60 18 L90 32 L124 14 L158 34"
+                stroke="rgba(242,198,182,0.42)"
+                stroke-width="1"
+                stroke-dasharray="3 4"
+              />
+              <circle cx="22" cy="36" r="2.5" fill="#d9c6ff" />
+              <circle cx="60" cy="18" r="3" fill="#f2c6b6" />
+              <path d="M90 22 l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2Z" fill="#faf5ef" />
+              <circle cx="124" cy="14" r="3" fill="#f2c6b6" />
+              <circle cx="158" cy="34" r="2.5" fill="#d9c6ff" />
+            </svg>
+          </div>
+
+          <p class="closing-message" id="closing-message"></p>
+          <p class="closing-signature" id="closing-signature"></p>
+
+          <!-- Interactive Heart Icon (Easter Egg: 5x clicks) -->
+          <div class="easter-egg-area">
+            <button
+              type="button"
+              id="easter-heart-btn"
+              class="easter-heart-btn"
+              aria-label="Kirim senyum — ikon hati rahasia"
+              title="Coba klik beberapa kali..."
+            >
+              <svg class="heart-svg" viewBox="0 0 32 32" width="28" height="28" fill="none">
+                <path
+                  d="M16 27.2S4.5 19.7 4.5 11.4C4.5 7.7 7.4 5 10.9 5c2.2 0 4.1 1.2 5.1 3 1-1.8 2.9-3 5.1-3 3.5 0 6.4 2.7 6.4 6.4C27.5 19.7 16 27.2 16 27.2Z"
+                  fill="url(#heartGrad)"
+                  stroke="rgba(255,250,245,0.65)"
+                  stroke-width="1.2"
+                />
+                <defs>
+                  <linearGradient id="heartGrad" x1="5" y1="5" x2="27" y2="27">
+                    <stop offset="0%" stop-color="#f7d5c6" />
+                    <stop offset="55%" stop-color="#e89a90" />
+                    <stop offset="100%" stop-color="#c97d8e" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="heart-rings" aria-hidden="true"></span>
+            </button>
+            <div class="heart-dots" id="heart-dots" aria-hidden="true"></div>
+          </div>
+
+          <!-- Closing Actions -->
+          <div class="closing-actions">
+            <button type="button" id="celebrate-more-btn" class="btn-primary btn-sm">
+              Hujan Confetti ✨
+            </button>
+            <button type="button" id="replay-gift-btn" class="btn-secondary btn-sm">
+              Buka Kado Lagi 🎁
+            </button>
+            <button type="button" id="scroll-top-btn" class="btn-ghost btn-sm">
+              Kembali ke Atas ↑
+            </button>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <p>Dirangkai dengan tulus di bawah langit 5 Desember ✨</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FLOATING MUSIC BOX TOGGLE BUTTON
+       ========================================================= -->
+  <button
+    type="button"
+    id="music-toggle-btn"
+    class="music-fab"
+    hidden
+    aria-label="Matikan atau nyalakan musik"
+    aria-pressed="false"
+  >
+    <span class="music-eq" aria-hidden="true">
+      <span class="eq-bar b1"></span>
+      <span class="eq-bar b2"></span>
+      <span class="eq-bar b3"></span>
+    </span>
+    <span class="music-muted-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+    </span>
+    <span class="music-fab-label" id="music-fab-label">Musik</span>
+  </button>
+
+  <!-- =========================================================
+       EASTER EGG SECRET MODAL / TOAST
+       ========================================================= -->
+  <div
+    id="easter-egg-modal"
+    class="easter-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="easter-modal-title"
+    hidden
+  >
+    <div class="easter-modal-backdrop" id="easter-modal-backdrop"></div>
+    <div class="easter-modal-card glass-panel">
+      <div class="easter-badge">✦ Pesan Rahasia Terbuka ✦</div>
+      <h3 id="easter-modal-title" class="easter-modal-title"></h3>
+      <p id="easter-modal-subtext" class="easter-modal-subtext"></p>
+      <button type="button" id="easter-close-btn" class="btn-primary btn-sm">
+        Siap, catat! 😄
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
